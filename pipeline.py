@@ -44,7 +44,7 @@ def fetch(url, latitude, longitude, extra):
         "latitude": latitude,
         "longitude": longitude,
         "timezone": "Asia/Karachi",
-        "past_days": 7,
+        "past_days": 90,
         "forecast_days": 1,
     }
     params.update(extra)
