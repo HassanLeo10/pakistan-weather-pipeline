@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: dim_city
+    columns:
+      - name: city
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    columns:
+      - name: reading_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_weather
+    columns:
+      - name: city
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_city')
+                field: city
+      - name: temp_max_c
+        data_tests:
+          - not_null
+
+  - name: fact_air_quality
+    columns:
+      - name: city
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_city')
+                field: city
+      - name: avg_pm2_5
+        data_tests:
+          - not_null
